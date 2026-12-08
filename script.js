@@ -191,6 +191,10 @@ let projectBySlug = {};
 // ============================================
 // Añade aquí la ruta de cada proyecto nuevo (projects/*.md)
 const PROJECT_FILES = [
+    "projects/project-05.md",
+    "projects/project-06.md",
+    "projects/project-07.md",
+    "projects/project-08.md",
     "projects/project-01.md",
     "projects/project-02.md",
     "projects/project-03.md",
@@ -202,7 +206,9 @@ function escapeHtml(str) {
 }
 
 function inlineMarkdown(text) {
-    return escapeHtml(text).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    return escapeHtml(text)
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/(https?:\/\/[^\s<]+[a-z0-9\/])/gi, '<a href="$1" target="_blank" rel="noopener">$1</a>');
 }
 
 function parseProjectMarkdown(md) {
