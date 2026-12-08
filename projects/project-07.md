@@ -12,6 +12,8 @@ tags: Nuxt 4, Fastify, Cloudflare R2, PWA, WhatsApp
 
 **El resultado:** En producción en https://valenna.website con su propio dominio y HTTPS. Dos tiendas funcionando sobre la misma base de código, cada una con su catálogo administrado por su dueña.
 
-@image src="public/media/project-07/desktop.png" desc="Portada de VALENNA en escritorio, con la identidad propia de la marca"
+@image src="public/media/project-07/catalogo-escritorio.jpg" desc="El catálogo en escritorio: filtros por categoría, búsqueda por nombre y 70 piezas con talla y precio a la vista"
 
-@image src="public/media/project-07/movil.png" desc="La tienda en el teléfono, instalable como app"
+@image src="public/media/project-07/catalogo-movil-cuadro.jpg" desc="La misma tienda en el teléfono: rejilla de dos columnas con la prenda, el precio y las tallas"
+
+@image src="public/media/project-07/producto-movil-cuadro.jpg" desc="Ficha de producto en móvil: talla, colores disponibles y el botón que abre WhatsApp con el pedido ya escrito"
