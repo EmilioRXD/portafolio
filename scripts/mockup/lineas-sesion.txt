@@ -1,0 +1,9 @@
+$ # «las portadas se ven con un marco de cartón»
+$ ls public/projects/pic-*.png
+> pic-5.png  pic-6.png  pic-7.png  pic-8.png
+$ python3 scripts/mockup/cover.py moviles out/pic-5.jpg ...
+> out/pic-5.jpg 1600x1200 124 KB
+$ # comprobado en píxeles, no a ojo
++ ok  márgenes 287 / 289  ·  sin franja blanca
++ ok  la sombra muere en y=1109 y el lienzo llega a 1200
+$ git commit -m "Portadas: pantallas limpias sin marco ni borde"

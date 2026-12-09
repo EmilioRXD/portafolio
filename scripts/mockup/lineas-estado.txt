@@ -1,0 +1,8 @@
+$ hermes status
+> agente      Hermes Agent v0.22.2 · Docker
+> servidor    1 VPS propio · solo por Tailscale
+> canales     Telegram · interfaz web · CLI
+> memoria     los hechos del proyecto, en cada sesión
+> skills      106 procedimientos en 22 áreas
+> cron        6 tareas programadas, 1 activa
+# el modelo se cambia sin tocar nada más

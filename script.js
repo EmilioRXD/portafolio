@@ -191,6 +191,7 @@ let projectBySlug = {};
 // ============================================
 // Añade aquí la ruta de cada proyecto nuevo (projects/*.md)
 const PROJECT_FILES = [
+    "projects/project-09.md",
     "projects/project-05.md",
     "projects/project-06.md",
     "projects/project-07.md",
