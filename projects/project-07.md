@@ -13,8 +13,8 @@ demo: https://valenna.website
 
 **El resultado:** En producción en https://valenna.website con su propio dominio y HTTPS. Dos tiendas funcionando sobre la misma base de código, cada una con su catálogo administrado por su dueña.
 
-@image src="public/media/project-07/catalogo-escritorio.jpg" desc="El catálogo en escritorio: filtros por categoría, búsqueda por nombre y cada prenda con su precio y sus tallas"
+@image src="public/media/project-07/catalogo-escritorio.jpg" desc="El catálogo en escritorio: buscador, filtros y ocho prendas por pantalla, cada una con su precio y sus tallas"
 
-@image src="public/media/project-07/catalogo-movil-cuadro.jpg" desc="La misma tienda en el teléfono: rejilla de dos columnas con la prenda, el precio y las tallas"
+@image src="public/media/project-07/catalogo-movil-cuadro.jpg" desc="La tienda en el teléfono: rejilla de dos columnas con la prenda, el precio y las tallas, sin instalar nada"
 
 @image src="public/media/project-07/producto-movil-cuadro.jpg" desc="Ficha de producto en móvil: talla, colores disponibles y el botón que abre WhatsApp con el pedido ya escrito"
