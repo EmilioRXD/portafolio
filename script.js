@@ -572,18 +572,18 @@ function slugify(str) {
                 .map(tag => `<span class="article-tag">${tag}</span>`)
                 .join('');
 
-            // Botón para abrir el sitio real, siempre a la vista en la barra del modal.
-            const topbar = document.querySelector('.modal-topbar-inner');
-            const previo = topbar && topbar.querySelector('.modal-demo');
-            if (previo) previo.remove();
-            if (project.demo && topbar) {
+            // El botón va pegado al título: es lo primero que se mira.
+            const cta = document.getElementById('modalDemo');
+            if (cta) cta.remove();
+            if (project.demo) {
                 const enlace = document.createElement('a');
+                enlace.id = 'modalDemo';
                 enlace.className = 'modal-demo';
                 enlace.href = project.demo;
                 enlace.target = '_blank';
                 enlace.rel = 'noopener';
                 enlace.innerHTML = 'Ver la web <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8"/></svg>';
-                topbar.insertBefore(enlace, topbar.querySelector('.modal-close'));
+                modalTitle.insertAdjacentElement('afterend', enlace);
             }
 
             modal.classList.add('open');
