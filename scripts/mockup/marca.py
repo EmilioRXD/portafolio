@@ -42,6 +42,9 @@ HTML = """<!doctype html>
             drop-shadow(0 18px 34px rgba(40,30,20,.16))
             drop-shadow(0 40px 70px rgba(40,30,20,.10));
   }}
+  .ilustracion {{
+    width: {lado}px; height: auto; display: block;
+  }}
   .texto {{ text-align: center; }}
   h1 {{
     font: 600 {tam}px/1 -apple-system, "Inter Tight", Arial, sans-serif;
@@ -53,7 +56,7 @@ HTML = """<!doctype html>
     color: #6b6157; letter-spacing: .02em;
   }}
 </style></head><body>
-  <img class="icono" src="{icono}">
+  <img class="{clase}" src="{icono}">
   <div class="texto"><h1>{titulo}</h1><p>{bajada}</p></div>
 </body></html>
 """
@@ -63,6 +66,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("salida")
     ap.add_argument("--icono", default="/opt/hermes-webui/static/favicon-512.png")
+    ap.add_argument("--ilustracion", default="",
+                    help="dibujo en blanco y negro: se le quita el fondo blanco")
     ap.add_argument("--titulo", default="Hermes")
     ap.add_argument("--bajada", default="agente personal de IA")
     ap.add_argument("--lado", type=int, default=340)
@@ -72,14 +77,31 @@ def main():
     ap.add_argument("--fondo2", default="#e6d5b3")
     a = ap.parse_args()
 
-    with open(a.icono, "rb") as fh:
+    tmp = tempfile.mkdtemp(prefix="marca-", dir=os.environ.get("TMPDIR", "/tmp"))
+
+    if a.ilustracion:
+        # La ilustración viene en blanco y negro sobre fondo blanco (que no es
+        # 255 puro, trae un gris de 252-253). Se pasa todo lo que esté por
+        # encima de 248 a alfa 0: si no, el blanco deja un rectángulo tenue
+        # sobre el crema.
+        from PIL import Image
+        im = Image.open(a.ilustracion).convert("RGB")
+        alfa = im.convert("L").point(lambda v: 0 if v >= 248 else 255 - v)
+        tinta = Image.new("RGBA", im.size, (18, 16, 14, 0))
+        tinta.putalpha(alfa)
+        ruta_png = os.path.join(tmp, "ilustracion.png")
+        tinta.save(ruta_png)
+        origen, radio, clase = ruta_png, 0, "ilustracion"
+    else:
+        origen, radio, clase = a.icono, round(a.lado * 0.225), "icono"
+
+    with open(origen, "rb") as fh:
         uri = "data:image/png;base64," + base64.b64encode(fh.read()).decode()
 
     html = HTML.format(W=ANCHO, H=ALTO, fondo=a.fondo, fondo2=a.fondo2,
-                       lado=a.lado, radio=round(a.lado * 0.225), tam=a.tam, sub=a.sub,
-                       titulo=a.titulo, bajada=a.bajada, icono=uri)
+                       lado=a.lado, radio=radio, tam=a.tam, sub=a.sub,
+                       clase=clase, titulo=a.titulo, bajada=a.bajada, icono=uri)
 
-    tmp = tempfile.mkdtemp(prefix="marca-", dir=os.environ.get("TMPDIR", "/tmp"))
     ruta = os.path.join(tmp, "p.html")
     open(ruta, "w", encoding="utf-8").write(html)
     png = os.path.join(tmp, "s.png")
