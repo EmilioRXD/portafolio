@@ -1,31 +1,31 @@
 ---
-title: Hermes · agente personal de IA
-category: Agente de IA · Uso interno
+title: Hermes · mi agente personal de IA
+category: Agente de IA · Uso diario
 date: 2026
 image: public/projects/pic-9.jpg
-tags: Hermes Agent, Nous Research, Docker, Telegram, Linux, Automatización
+tags: Hermes Agent, IA, Docker, WhatsApp, Telegram, Linux
 ---
 
-**El reto:** Iba de proyecto en proyecto con los despliegues, las capturas, los informes y los recordatorios en la cabeza y en conversaciones sueltas. Lo que necesitaba no era otro chat que contestara preguntas, sino algo que **ejecutara**: entrar al servidor, editar el archivo, levantar el contenedor, sacar la captura y avisarme cuando estuviera hecho.
+**El reto:** Tenía todo repartido entre el teléfono, las notas y la memoria: la web que había que actualizar, la captura que faltaba, el informe del lunes, el recordatorio que se me pasaba. Un chat que solo contesta preguntas no resuelve eso. Lo que necesitaba era algo que **hiciera**: que entrara al servidor, cambiara lo que hubiera que cambiar, lo revisara y me avisara cuando estuviera listo.
 
-**Mi enfoque:** Instalé Hermes (Nous Research) en un VPS propio, en Docker, y le di lo que hace falta para trabajar de verdad. El mismo agente atiende por Telegram y por una interfaz web, y detrás tiene cinco cosas que importan más que el modelo:
+**Mi enfoque:** Instalé Hermes, un agente de inteligencia artificial, en un servidor propio. Vive ahí, no en la nube de una empresa, y atiende por WhatsApp y por Telegram: le escribo como le escribiría a una persona —«cambiame la portada», «mandame el informe del lunes», «¿cómo quedó el catálogo?»— y él abre el proyecto, hace el cambio, lo mira, lo comprueba y me manda la captura con el enlace.
 
-**Memoria:** hechos estables que se cargan en cada sesión —dónde vive cada proyecto, qué rama se usa, qué puerto está publicado, que el servidor está en otra zona horaria y hay que corregir las fechas al programar—.
+Lo que lo hace distinto de un chat común:
 
-**Skills:** un centenar de procedimientos escritos (106 entre activos y archivados) para componer una portada, desplegar en Dokploy, armar un informe o revisar un catálogo. Se cargan solo cuando la tarea los pide, en vez de gastar contexto en todo.
+**Se acuerda de todo.** Guarda lo importante de cada proyecto —dónde está, qué está publicado, qué quedó pendiente— y lo tiene presente cada vez que hablamos. No hay que explicarle el contexto dos veces, ni acordarse de en qué carpeta estaba cada cosa.
 
-**Tareas programadas:** 6 cron jobs (búsqueda de ofertas, informes, auditorías de un cliente), hoy con una activa. Corren sin que yo abra nada y entregan el resultado por Telegram.
+**Sabe hacer.** No improvisa: tiene decenas de procedimientos ya aprendidos para publicar una web, preparar las fotos de un catálogo, armar un informe, revisar que un formulario funcione. Los aplica cuando la tarea los pide, sin que yo tenga que indicarle los pasos.
 
-**Herramientas:** shell en el servidor, un navegador real manejado por CDP para capturar y verificar en pantalla, subagentes para programar, voz sintetizada para responder también en audio, y correo o WhatsApp cuando la tarea lo pide.
+**Trabaja solo.** Hay tareas que corren sin que yo abra nada —buscar ofertas de trabajo, preparar informes, revisar el estado de un cliente— y me llegan al teléfono cuando terminan.
 
-**Aislamiento:** no hay nada expuesto a internet. El firewall solo acepta la red privada de Tailscale, y las previsualizaciones de las webs viven en un rango de puertos que solo veo yo.
+**Cuida mis datos.** Las conversaciones, los recordatorios y los accesos viven en mi servidor, y el servidor solo acepta conexiones de mi red privada: nada de esto está expuesto a internet.
 
-La regla que le puse es la misma que me sirve a mí: **trabaja en la rama de trabajo, verifica con evidencia y no publica nada sin que yo lo autorice**. Un merge a producción o un despliegue los apruebo yo; el resto —leer, capturar, comparar, escribir, probar— lo hace solo y me trae el resultado con la URL o la captura.
+**No decide por mí.** Publicar en producción o borrar algo importante sigue siendo una decisión mía. Él prepara, verifica y me lo muestra; el último botón lo aprieto yo.
 
-**El resultado:** Hoy no abro una terminal para pedir un cambio. Le escribo por Telegram qué quiero, y vuelve con la URL de preview, la captura de cómo se ve y el resumen de qué tocó. Cuando algo falla lo diagnostica antes de que yo pregunte: la franja blanca que dejaba Chrome al pintar un degradado, el emoji que salía como cuadrado porque faltaba la fuente, el formulario que mostraba un error en la captura. Este portafolio, sus portadas y sus galerías los mantiene él.
+**El resultado:** Hoy no abro una terminal para pedir un cambio. Le escribo por WhatsApp qué quiero y vuelve con la URL, la captura de cómo se ve y el resumen de qué tocó. Cuando algo falla lo detecta antes de que yo pregunte: una franja blanca que dejaba el navegador al pintar un fondo, un emoji que salía como cuadrado porque faltaba la fuente, un formulario que mostraba un error justo en la foto. Este portafolio, sus portadas y sus galerías los mantiene él.
 
-@image src="public/media/project-09/skills.jpg" desc="Lo que sabe hacer: 106 procedimientos repartidos en 21 áreas, que se cargan solo cuando la tarea los pide"
+@image src="public/media/project-09/skills.jpg" desc="Lo que sabe hacer: decenas de procedimientos por área, y los aplica cuando la tarea los pide"
 
-@image src="public/media/project-09/cron.jpg" desc="Lo que hace solo: las tareas programadas, con su horario y su estado"
+@image src="public/media/project-09/cron.jpg" desc="Lo que hace solo: tareas programadas que corren sin que yo abra nada"
 
-@image src="public/media/project-09/sesion.jpg" desc="Una sesión real: el pedido, lo que ejecutó, la verificación en píxeles y el commit"
+@image src="public/media/project-09/sesion.jpg" desc="Una sesión real: el pedido, lo que ejecutó, la comprobación y el commit"

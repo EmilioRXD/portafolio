@@ -1,14 +1,9 @@
-$ hermes skills --por-area
-> software-development 29    productivity         17
-> creative             16    autonomous-ai-agents  5
-> apple                 4    research              4
-> messaging             4    devops                3
-> media                 3    business              2
-> email                 2    web                   2
-> catalogo-dama         1    informes-en-web       1
-> iteracion-diseno      1    note-taking           1
-> paleta-marca          1    personal              1
-> quasar-dev            1    quasar-spa            1
-> social-media          1    auditoria-plan        1
-# 101 activas en 21 áreas + 5 archivadas = 106
-# se cargan solo cuando la tarea las pide
+> desarrollo              29
+> productividad           17
+> diseño y contenido      16
+> agentes de IA            5
+> investigación            4
+> mensajería               4
+> apple                    4
+> medios                   3
+# y 14 áreas más, hasta 106 en total

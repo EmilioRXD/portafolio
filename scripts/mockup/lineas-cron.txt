@@ -1,7 +1,5 @@
-$ hermes cron list
-> Ofertas dev remoto — diario        0 13 * * *        activa
-> Informe API Brasa & Bun            0 13 * * *        pausada
-> fidelizacion-plan-8am              0 13 * * *        pausada
-> fidelizacion-auditoria             */30 6-12 * * *   pausada
-> recordatorio-pidete-un-beta       07/12 15:00       cumplida
-# el resultado llega por Telegram, sin que yo abra nada
+> Ofertas de trabajo · diario       13:00         activa
+> Informe de un cliente             13:00         pausada
+> Auditoría de un cliente       cada 30 min       pausada
+> Recordatorio puntual          07/12 · 15:00     cumplida
+# corren solas y el resultado me llega sin abrir nada
