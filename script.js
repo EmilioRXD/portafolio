@@ -198,8 +198,7 @@ const PROJECT_FILES = [
     "projects/project-08.md",
     "projects/project-01.md",
     "projects/project-02.md",
-    "projects/project-03.md",
-    "projects/project-04.md"
+    "projects/project-03.md"
 ];
 
 function escapeHtml(str) {
