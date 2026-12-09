@@ -2,7 +2,7 @@
 title: VALENNA · Catálogo de boutique
 category: Catálogo digital · En producción
 date: 2026
-image: public/projects/pic-7.png
+image: public/projects/pic-7.jpg
 tags: Nuxt 4, Fastify, Cloudflare R2, PWA, WhatsApp
 demo: https://valenna.website
 ---

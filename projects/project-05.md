@@ -2,7 +2,7 @@
 title: Baknos · Tarjeta de fidelidad digital
 category: Aplicación Web · En producción
 date: 2026
-image: public/projects/pic-5.png
+image: public/projects/pic-5.jpg
 tags: Node.js, Docker, PWA, Traefik, Cloudflare
 demo: https://baknos.beauty
 ---

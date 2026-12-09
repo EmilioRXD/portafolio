@@ -2,7 +2,7 @@
 title: Sienna Store · Catálogo de boutique
 category: Catálogo digital · En producción
 date: 2026
-image: public/projects/pic-6.png
+image: public/projects/pic-6.jpg
 tags: Nuxt 4, Fastify, PostgreSQL, Prisma, PWA
 demo: https://sienna.scape.nexus
 ---

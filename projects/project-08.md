@@ -2,7 +2,7 @@
 title: NANOLOGIC · Catálogo de equipos
 category: Catálogo digital · En desarrollo
 date: 2026
-image: public/projects/pic-8.png
+image: public/projects/pic-8.jpg
 tags: Nuxt 4, Fastify, PostgreSQL, Prisma, Cloudflare R2
 ---
 
