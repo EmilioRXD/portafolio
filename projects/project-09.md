@@ -8,7 +8,7 @@ tags: Hermes Agent, Nous Research, Docker, Telegram, Linux, Automatización
 
 **El reto:** Iba de proyecto en proyecto con los despliegues, las capturas, los informes y los recordatorios en la cabeza y en conversaciones sueltas. Lo que necesitaba no era otro chat que contestara preguntas, sino algo que **ejecutara**: entrar al servidor, editar el archivo, levantar el contenedor, sacar la captura y avisarme cuando estuviera hecho.
 
-**Mi enfoque:** Instalé Hermes (Nous Research) en un VPS propio, en Docker, y le di lo que hace falta para trabajar de verdad. Un solo proceso atiende por Telegram y por una interfaz web, y detrás tiene cinco cosas que importan más que el modelo:
+**Mi enfoque:** Instalé Hermes (Nous Research) en un VPS propio, en Docker, y le di lo que hace falta para trabajar de verdad. El mismo agente atiende por Telegram y por una interfaz web, y detrás tiene cinco cosas que importan más que el modelo:
 
 **Memoria:** hechos estables que se cargan en cada sesión —dónde vive cada proyecto, qué rama se usa, qué puerto está publicado, que el servidor está en otra zona horaria y hay que corregir las fechas al programar—.
 
