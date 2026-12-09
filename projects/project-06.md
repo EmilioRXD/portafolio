@@ -4,6 +4,7 @@ category: Catálogo digital · En producción
 date: 2026
 image: public/projects/pic-6.png
 tags: Nuxt 4, Fastify, PostgreSQL, Prisma, PWA
+demo: https://sienna.scape.nexus
 ---
 
 **El reto:** La boutique vendía por Instagram: cada consulta era un ida y vuelta de mensajes para saber talla, color y si quedaba, y el catálogo se desactualizaba cada vez que entraba mercancía nueva.

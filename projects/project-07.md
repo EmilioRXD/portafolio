@@ -4,6 +4,7 @@ category: Catálogo digital · En producción
 date: 2026
 image: public/projects/pic-7.png
 tags: Nuxt 4, Fastify, Cloudflare R2, PWA, WhatsApp
+demo: https://valenna.website
 ---
 
 **El reto:** Repetir la tienda para una segunda marca sin volver a pagar el desarrollo: mismo flujo de venta por WhatsApp, otra identidad visual, otro catálogo y otro dominio.
@@ -12,7 +13,7 @@ tags: Nuxt 4, Fastify, Cloudflare R2, PWA, WhatsApp
 
 **El resultado:** En producción en https://valenna.website con su propio dominio y HTTPS. Dos tiendas funcionando sobre la misma base de código, cada una con su catálogo administrado por su dueña.
 
-@image src="public/media/project-07/catalogo-escritorio.jpg" desc="El catálogo en escritorio: filtros por categoría, búsqueda por nombre y 70 piezas con talla y precio a la vista"
+@image src="public/media/project-07/catalogo-escritorio.jpg" desc="El catálogo en escritorio: filtros por categoría, búsqueda por nombre y cada prenda con su precio y sus tallas"
 
 @image src="public/media/project-07/catalogo-movil-cuadro.jpg" desc="La misma tienda en el teléfono: rejilla de dos columnas con la prenda, el precio y las tallas"
 

@@ -4,6 +4,7 @@ category: Aplicación Web · En producción
 date: 2026
 image: public/projects/pic-5.png
 tags: Node.js, Docker, PWA, Traefik, Cloudflare
+demo: https://baknos.beauty
 ---
 
 **El reto:** El salón llevaba la fidelización en tarjetas de cartón: se perdían, nadie sabía cuántas visitas llevaba un cliente y el dueño no tenía forma de saber qué estilista traía clientes nuevos ni cuántos premios quedaban por entregar.

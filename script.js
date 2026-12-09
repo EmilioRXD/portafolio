@@ -271,6 +271,7 @@ function parseProjectMarkdown(md) {
         date: fm.date || '',
         image: fm.image || '',
         tags,
+        demo: fm.demo || '',
         content
     };
 }
@@ -369,7 +370,6 @@ function slugify(str) {
         const zoomOutBtn = document.getElementById('zoomOut');
         const zoomResetBtn = document.getElementById('zoomReset');
 
-        let gallerySwiper = null;
         let viewerSwiper = null;
         let currentMedia = [];
 
@@ -390,73 +390,53 @@ function slugify(str) {
             return video;
         }
 
-        // Galería: miniaturas 1:1 dentro del artículo
+        // El proyecto por dentro: las capturas a lo ancho, sin recortes ni carrusel.
         function buildGallery(mediaItems) {
-            const gallery = document.createElement('section');
-            gallery.className = 'article-gallery';
+            const section = document.createElement('section');
+            section.className = 'article-figures';
 
             const title = document.createElement('h3');
             title.className = 'article-gallery-title';
-            title.textContent = 'Galería';
-            gallery.appendChild(title);
-
-            const wrap = document.createElement('div');
-            wrap.className = 'swiper gallery-carousel';
-
-            const track = document.createElement('div');
-            track.className = 'swiper-wrapper';
+            title.textContent = 'El proyecto por dentro';
+            section.appendChild(title);
 
             mediaItems.forEach((item, index) => {
-                const slide = document.createElement('div');
-                slide.className = 'swiper-slide';
+                const figure = document.createElement('figure');
+                figure.className = 'article-figure';
 
-                const thumb = document.createElement('button');
-                thumb.type = 'button';
-                thumb.className = 'gallery-thumb' + (item.type === 'video' ? ' gallery-thumb--video' : '');
-                thumb.setAttribute('aria-label', item.desc || 'Abrir en el visor');
-                thumb.addEventListener('click', () => openViewer(index));
-
-                if (item.type === 'image' || item.thumb) {
+                if (item.type === 'video') {
+                    const video = createVideoElement(item);
+                    video.autoplay = false;
+                    video.loop = false;
+                    video.muted = false;
+                    figure.appendChild(video);
+                } else {
                     const img = document.createElement('img');
-                    img.src = item.thumb || item.src;
+                    img.src = item.src;
                     img.alt = item.desc || '';
                     img.loading = 'lazy';
                     img.draggable = false;
-                    thumb.appendChild(img);
-                } else {
-                    const video = document.createElement('video');
-                    video.preload = 'metadata';
-                    video.muted = true;
-                    video.playsInline = true;
-                    const source = document.createElement('source');
-                    source.src = item.src;
-                    source.type = 'video/mp4';
-                    video.appendChild(source);
-                    thumb.appendChild(video);
+                    // Las capturas de teléfono se muestran a tamaño de teléfono,
+                    // no estiradas al ancho del artículo.
+                    img.addEventListener('load', () => {
+                        if (img.naturalWidth && img.naturalWidth / img.naturalHeight < 1.2) {
+                            figure.classList.add('article-figure--vertical');
+                        }
+                    });
+                    img.classList.add('article-figure-zoom');
+                    img.addEventListener('click', () => openViewer(index));
+                    figure.appendChild(img);
                 }
-                if (item.type === 'video') {
-                    thumb.insertAdjacentHTML('beforeend', PLAY_ICON);
+
+                if (item.desc) {
+                    const caption = document.createElement('figcaption');
+                    caption.textContent = item.desc;
+                    figure.appendChild(caption);
                 }
-                slide.appendChild(thumb);
-                track.appendChild(slide);
+                section.appendChild(figure);
             });
 
-            wrap.appendChild(track);
-            gallery.appendChild(wrap);
-            return gallery;
-        }
-
-        function initGallerySwiper(el) {
-            if (gallerySwiper) { gallerySwiper.destroy(true, true); gallerySwiper = null; }
-            gallerySwiper = new Swiper(el, {
-                slidesPerView: 2.4,
-                spaceBetween: 12,
-                grabCursor: true,
-                breakpoints: {
-                    640: { slidesPerView: 3.5, spaceBetween: 16 },
-                    1024: { slidesPerView: 4.5, spaceBetween: 20 }
-                }
-            });
+            return section;
         }
 
         // Artículo: párrafos primero, galería al final
@@ -479,7 +459,6 @@ function slugify(str) {
             if (currentMedia.length) {
                 const gallery = buildGallery(currentMedia);
                 modalDescription.appendChild(gallery);
-                initGallerySwiper(gallery.querySelector('.gallery-carousel'));
             }
         }
 
@@ -592,6 +571,21 @@ function slugify(str) {
             modalTags.innerHTML = project.tags
                 .map(tag => `<span class="article-tag">${tag}</span>`)
                 .join('');
+
+            // Botón para abrir el sitio real, siempre a la vista en la barra del modal.
+            const topbar = document.querySelector('.modal-topbar-inner');
+            const previo = topbar && topbar.querySelector('.modal-demo');
+            if (previo) previo.remove();
+            if (project.demo && topbar) {
+                const enlace = document.createElement('a');
+                enlace.className = 'modal-demo';
+                enlace.href = project.demo;
+                enlace.target = '_blank';
+                enlace.rel = 'noopener';
+                enlace.innerHTML = 'Ver la web <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8"/></svg>';
+                topbar.insertBefore(enlace, topbar.querySelector('.modal-close'));
+            }
+
             modal.classList.add('open');
             modal.scrollTop = 0;
             scrollbarTarget = modal;
@@ -609,7 +603,6 @@ function slugify(str) {
             modal.classList.remove('open');
             closeViewer();
             clearVideos();
-            if (gallerySwiper) { gallerySwiper.destroy(true, true); gallerySwiper = null; }
             scrollbarTarget = window;
             if (window.updateCustomScrollbar) requestAnimationFrame(window.updateCustomScrollbar);
         }
