@@ -375,12 +375,15 @@ function slugify(str) {
 
         const PLAY_ICON = '<span class="gallery-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>';
 
-        function createVideoElement(item) {
+        function createVideoElement(item, conControles = true) {
             const video = document.createElement('video');
-            video.controls = true;
+            // En el visor va con controles; en la galería es solo una portada
+            // que abre el visor: si trae controles, el clic se lo come el
+            // reproductor nativo y el video arranca ahí mismo.
+            video.controls = conControles;
             video.playsInline = true;
-            video.loop = true;
-            video.muted = true;
+            video.loop = false;
+            video.muted = !conControles;
             video.preload = 'metadata';
             if (item.thumb || item.poster) video.poster = item.thumb || item.poster;
             const source = document.createElement('source');
@@ -405,11 +408,19 @@ function slugify(str) {
                 figure.className = 'article-figure';
 
                 if (item.type === 'video') {
-                    const video = createVideoElement(item);
+                    // Portada muda con el botón de play: el clic abre el visor,
+                    // que es donde vive el reproductor con controles.
+                    const thumb = document.createElement('button');
+                    thumb.type = 'button';
+                    thumb.className = 'gallery-thumb gallery-thumb--poster';
+                    thumb.setAttribute('aria-label', 'Ver el video');
+                    const video = createVideoElement(item, false);
                     video.autoplay = false;
-                    video.loop = false;
-                    video.muted = false;
-                    figure.appendChild(video);
+                    video.removeAttribute('controls');
+                    thumb.appendChild(video);
+                    thumb.insertAdjacentHTML('beforeend', PLAY_ICON);
+                    thumb.addEventListener('click', () => openViewer(index));
+                    figure.appendChild(thumb);
                 } else {
                     const img = document.createElement('img');
                     img.src = item.src;
@@ -500,14 +511,6 @@ function slugify(str) {
             viewerCarouselEl.querySelectorAll('video').forEach(v => v.pause());
         }
 
-        function playActiveVideo() {
-            if (!viewerSwiper) return;
-            const slide = viewerSwiper.slides[viewerSwiper.activeIndex];
-            if (!slide) return;
-            const video = slide.querySelector('video');
-            if (video) video.play().catch(() => {});
-        }
-
         function updateViewerInfo() {
             if (!viewerSwiper) return;
             const item = currentMedia[viewerSwiper.realIndex];
@@ -519,7 +522,9 @@ function slugify(str) {
             if (viewerSwiper.zoom) {
                 if (isImage) viewerSwiper.zoom.enable(); else viewerSwiper.zoom.disable();
             }
-            playActiveVideo();
+            // El video no arranca solo: se abre en el reproductor y el usuario
+            // decide. Autoplay en el visor se siente como un secuestro.
+            pauseViewerVideos();
         }
 
         function openViewer(index) {

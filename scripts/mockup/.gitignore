@@ -1,2 +1,4 @@
 scripts/mockup/capturas/
 scripts/mockup/out/
+__pycache__/
+*.pyc

@@ -13,8 +13,10 @@ demo: https://baknos.beauty
 
 **El resultado:** En producción en https://baknos.beauty, con dominio propio y HTTPS, desplegada como contenedor Docker detrás de Traefik y con copia diaria automática de los datos. Funciona como PWA: el cliente guarda la tarjeta en el teléfono y la abre como una app.
 
-@image src="public/media/project-05/panel.png" desc="Panel del dueño: clientes, sellos del mes, premios por canjear, equipo activo y sellos de los últimos 14 días"
+@image src="public/media/project-05/panel.jpg" desc="Panel del dueño: clientes, sellos del mes, premios por canjear, equipo activo y los sellos de los últimos 14 días"
 
-@image src="public/media/project-05/equipo.png" desc="Vista del estilista: su enlace personal, los clientes que trajo y el botón para sellar"
+@image src="public/media/project-05/equipo.jpg" desc="Vista del estilista: su link y su QR, su actividad del mes y sus clientes con el botón para sellar"
 
-@image src="public/media/project-05/entrar.png" desc="Un solo acceso para los tres roles: el servidor decide si es dueño, estilista o cliente"
+@image src="public/media/project-05/tarjeta.jpg" desc="La tarjeta del cliente: 10 casillas, el código que escanea el estilista y el premio al completarlas"
+
+@image src="public/media/project-05/entrar.jpg" desc="Un solo acceso para los tres roles: el servidor decide si es dueño, estilista o cliente"

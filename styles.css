@@ -1062,6 +1062,54 @@
             margin-right: auto;
         }
 
+        /* En escritorio las capturas de teléfono no pueden ocupar el ancho del
+           artículo: a 660 px cada una empujaba todo hacia abajo y la galería se
+           leía como una tira de móviles gigantes. Van de a dos, del tamaño de un
+           teléfono real, y las horizontales siguen a todo el ancho. */
+        @media (min-width: 820px) {
+            .article-figures {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                column-gap: 1.5rem;
+                row-gap: 1.75rem;
+                align-items: start;
+            }
+
+            .article-figures > .article-gallery-title {
+                grid-column: 1 / -1;
+            }
+
+            .article-figure:not(.article-figure--vertical) {
+                grid-column: 1 / -1;
+            }
+
+            .article-figure--vertical {
+                width: 100%;
+                max-width: 300px;
+                justify-self: center;
+            }
+
+            .article-figure--vertical img,
+            .article-figure--vertical figcaption {
+                max-width: 100%;
+            }
+
+            .article-figure--vertical figcaption {
+                text-align: left;
+            }
+        }
+
+        /* Con el modal a lo ancho entran tres teléfonos por fila: se ve el
+           recorrido completo sin scrollear media pantalla por captura. */
+        @media (min-width: 900px) {
+            .article-figures {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .article-figure--vertical {
+                max-width: 235px;
+            }
+        }
+
         .article-figure figcaption {
             margin-top: 0.7rem;
             font-size: 0.85rem;
@@ -1228,6 +1276,21 @@
             background: #0b0f14;
         }
 
+        /* Portada de video en la galería: respeta la proporción real del video
+           (nada de recorte 1:1) y el clic abre el visor con el reproductor. */
+        .gallery-thumb--poster {
+            aspect-ratio: auto;
+            border-radius: 1rem;
+            border: 1px solid var(--gray-100);
+            background: #000;
+        }
+
+        .gallery-thumb--poster video {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
         .gallery-play {
             position: absolute;
             inset: 0;
@@ -1262,7 +1325,7 @@
             background: #000;
             display: grid;
             grid-template-columns: minmax(0, 1fr) 300px;
-            grid-template-rows: 1fr;
+            grid-template-rows: minmax(0, 1fr);
             opacity: 0;
             visibility: hidden;
             transition: opacity 0.3s ease, visibility 0.3s;
@@ -1417,7 +1480,30 @@
             display: flex;
             flex-direction: column;
             gap: 1rem;
+            /* La columna no crece con el texto: la descripción scrollea adentro
+               y el contador queda clavado abajo. Si no, una descripción larga
+               empuja el contador y se mueve todo el visor. */
+            min-height: 0;
+            max-height: 100%;
+            overflow: hidden;
+        }
+
+        .media-viewer__side h3 {
+            flex: 0 0 auto;
+        }
+
+        .media-viewer__desc {
+            flex: 1 1 auto;
+            min-height: 0;
             overflow-y: auto;
+            overflow-wrap: anywhere;
+            overscroll-behavior: contain;
+            padding-right: 0.35rem;
+        }
+
+        .media-viewer__counter {
+            flex: 0 0 auto;
+            margin-top: auto;
         }
 
         .media-viewer__side h3 {
