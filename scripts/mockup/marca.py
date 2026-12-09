@@ -48,12 +48,12 @@ HTML = """<!doctype html>
   .texto {{ text-align: center; }}
   h1 {{
     font: 600 {tam}px/1 -apple-system, "Inter Tight", Arial, sans-serif;
-    letter-spacing: -.02em; color: #1b2430; margin: 0;
+    letter-spacing: -.02em; color: {tinta}; margin: 0;
   }}
   p {{
     margin-top: 14px;
     font: 400 {sub}px/1 -apple-system, "Inter Tight", Arial, sans-serif;
-    color: #6b6157; letter-spacing: .02em;
+    color: {subcolor}; letter-spacing: .02em;
   }}
 </style></head><body>
   <img class="{clase}" src="{icono}">
@@ -75,6 +75,8 @@ def main():
     ap.add_argument("--sub", type=int, default=34)
     ap.add_argument("--fondo", default="#f9f2e3")
     ap.add_argument("--fondo2", default="#e6d5b3")
+    ap.add_argument("--tinta", default="#1b2430")
+    ap.add_argument("--sub-color", default="#6b6157")
     a = ap.parse_args()
 
     tmp = tempfile.mkdtemp(prefix="marca-", dir=os.environ.get("TMPDIR", "/tmp"))
@@ -100,7 +102,8 @@ def main():
 
     html = HTML.format(W=ANCHO, H=ALTO, fondo=a.fondo, fondo2=a.fondo2,
                        lado=a.lado, radio=radio, tam=a.tam, sub=a.sub,
-                       clase=clase, titulo=a.titulo, bajada=a.bajada, icono=uri)
+                       clase=clase, titulo=a.titulo, bajada=a.bajada, icono=uri,
+                       tinta=a.tinta, subcolor=a.sub_color)
 
     ruta = os.path.join(tmp, "p.html")
     open(ruta, "w", encoding="utf-8").write(html)
