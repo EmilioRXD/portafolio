@@ -7,11 +7,11 @@ tags: Nuxt 4, Fastify, Cloudflare R2, PWA, WhatsApp
 demo: https://valenna.website
 ---
 
-**El reto:** Repetir la tienda para una segunda marca sin volver a pagar el desarrollo: mismo flujo de venta por WhatsApp, otra identidad visual, otro catálogo y otro dominio.
+**El reto:** La boutique vendía por Instagram y cada consulta era un ida y vuelta de mensajes para saber talla, color y si la prenda quedaba; el catálogo se desactualizaba cada vez que entraba mercancía nueva.
 
-**Mi enfoque:** Reutilicé el motor del catálogo, separé la marca (tipografía, paleta, tono) y cambié la capa de imágenes: las fotos ya no viven en el servidor sino en un bucket de Cloudflare R2, así el catálogo carga rápido y el disco del VPS no crece con cada prenda. Se mantiene el panel de administración, la PWA y el cierre del pedido por WhatsApp sin guardar datos personales.
+**Mi enfoque:** Construí un catálogo público con panel de administración, con la identidad de la marca en tipografía, paleta y tono. Las fotos se guardan en Cloudflare R2, así el catálogo carga rápido y el disco del servidor no crece con cada prenda. Incluye categorías, filtros por talla, buscador y guía de medidas; el pedido se cierra por WhatsApp con el mensaje ya armado, sin checkout ni datos personales. Se instala en el teléfono como una app.
 
-**El resultado:** En producción en https://valenna.website con su propio dominio y HTTPS. Dos tiendas funcionando sobre la misma base de código, cada una con su catálogo administrado por su dueña.
+**El resultado:** En producción en https://valenna.website con su dominio propio y HTTPS. La dueña carga y edita prendas sin tocar código, y las clientas dejan de preguntar tallas por mensaje.
 
 @image src="public/media/project-07/catalogo.jpg" desc="El catálogo en el teléfono: buscador, filtros y cada prenda con su precio y sus tallas"
 
